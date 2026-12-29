@@ -1,7 +1,7 @@
 <?php
 // デモのトップ：Kurage SNS下書き の説明。画面は ksnsdraft.php
 $url = 'https://proto.exbridge.jp/ksnsdraft/';
-$kapp = '';   // Kurage App Store の商品の番号（出品したら入れる）
+$kapp = 'b0d699b8442f8e72';   // Kurage App Store の商品の番号
 $title = '会社のSNS投稿を1か月分下書きし、出す前に点検するシステム（Kurage SNS下書き）';
 $desc = '会社のSNS（X・Instagram・Threads・Facebook）の投稿を、仕事の中で実際にあったことから下書きするシステムのデモです。事実に無い数字、お客様の名前、違う曜日、長すぎる文を出す前に止めます。投稿は人が公式のアプリで行います。';
 $share = '【Kurage SNS下書き】会社のSNSの投稿を、実際にあったことから1か月分下書き。事実に無い数字やお客様の名前は、出す前に止まります。架空の会社の見本で試せます。';

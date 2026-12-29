@@ -3,6 +3,7 @@
 会社のSNS（Instagram・X・Threads・Facebook）の投稿を、仕事の中で実際にあったことから1か月分下書きし、出す前に点検するシステムです。人が確かめた文だけを写せます。投稿は、人が公式のアプリで行います。
 
 - デモ: https://proto.exbridge.jp/ksnsdraft/
+- 導入版（Kurage App Store）: https://kappstore.exbridge.jp/app.php?id=b0d699b8442f8e72
 - 組の本『AI駆動 会社のSNS発信の続け方』: https://www.exdirect.net/mind/sns-hasshin
 - 入れ方: [docs/01_setup.md](docs/01_setup.md)
 - Claude Code などの AI から使う（MCP）: [docs/02_mcp.md](docs/02_mcp.md)
