@@ -1,0 +1,10 @@
+# heteml など、PHP のバージョンを .htaccess で選ぶサーバーではここで PHP 8 を指定する（サーバーの書式に合わせる）
+# AddHandler application/x-httpd-php .php
+<FilesMatch "(_config\.php|\.sqlite.*|\.log)$">
+Require all denied
+</FilesMatch>
+# AI の入口（MCP）の合言葉を PHP に渡す
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>

@@ -1,0 +1,25 @@
+<?php
+/** Kurage SNS下書き の設定。このファイルを ksnsdraft_config.php という名前で、ksnsdraft.php と同じ場所に置く。 */
+define('KS_ORG_NAME', '株式会社サンプル');              // 画面に出す会社の名前
+define('KS_SETUP_PASS', '');                            // 最初の1人を登録するときだけ使う合言葉。長いものを決めて書く。登録が済んだら消してよい
+
+// ---- Claude Code などの AI をつなぐ入口（MCP）。使わないなら空のまま ----
+// 24字以上。作り方の例: php -r "echo bin2hex(random_bytes(24));"
+define('KS_MCP_TOKEN', '');
+
+// ---- 会社のブログの記事をネタに入れる。使わないなら空のまま ----
+// RSS 2.0 の新着の URL。Kurage VibeBlog なら 'https://www.example.co.jp/blog/feed.xml'
+define('KS_BLOG_FEED', '');
+
+// ---- 画面の「AIに下書きを頼む」（OpenAI 互換の API）。使わないなら空のまま ----
+// ネタ1つと、見てほしい人・してほしいこと・書き方の好みが、ここに書いたつなぎ先へ送られる
+define('KS_API_BASE', '');                              // 例 'http://192.0.2.10:11434/v1'（社内の Ollama）・'https://api.openai.com/v1'
+define('KS_API_KEY', '');                               // 社内の Ollama なら、空でない文字を何か入れる（例 'local'）
+define('KS_MODEL', '');                                 // 例 'gemma4:12b-it-qat'
+define('KS_JSON_MODE', true);                           // 返事の形。'schema'＝形まで指定（Ollama はこれ）・true＝JSON とだけ指定・false＝指定しない
+// define('KS_EXTRA_PARAMS', array('reasoning_effort' => 'none'));   // 社内の Ollama で gemma4 など考える型のモデルを使うとき
+define('KS_DAY_MAX', 200);                              // AI の回数の上限（1日）
+define('KS_PERSON_HOUR', 40);                           // 1人の1時間
+
+// define('KS_BRAND_COLOR', '#b0476a');                 // 画面の色（白い字が読める濃さの色）
+// define('KS_DATA_DIR', __DIR__ . '/ksnsdraft_data');   // データの置き場。公開フォルダの外に置けるなら、そのほうが安全

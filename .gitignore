@@ -1,0 +1,6 @@
+outputs/
+*.sqlite
+ksnsdraft_data/
+public/ksnsdraft_config.php
+__pycache__/
+.env
