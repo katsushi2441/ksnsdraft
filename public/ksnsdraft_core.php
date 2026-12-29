@@ -68,7 +68,7 @@ function ks_check(array $p, array $r, ?array $n, array $others, string $today): 
     if (count($tg) > 5 && count($tg) <= 30) $lk[] = 'ハッシュタグが' . count($tg) . '個あります。探す人が打つ言葉だけに絞りませんか';
     if (ks_pad((string)$p['photo']) !== '' && !in_array($p['people'], array('none', 'ok'), true)) $st[] = '写真に人が写るかどうかを選んでください。写るなら、本人に聞いてからにします';
     if ((int)$p['gift'] && !preg_match('/^[【\[#＃\s]*(広告|PR|プロモーション)/u', ks_nf($b))) $st[] = 'お礼を渡した相手に関わる投稿です。文の初めに「広告」か「PR」と書いてください';
-    if (preg_match('/[\p{Thai}\p{Hangul}\p{Cyrillic}\p{Arabic}\p{Devanagari}]+/u', $b, $m)) $lk[] = '「' . $m[0] . '」は、日本語の字ではありません。AI の下書きに、よその言葉が混ざることがあります';
+    if (preg_match('/(?:(?=\p{L})[\p{Thai}\p{Hangul}\p{Cyrillic}\p{Arabic}\p{Devanagari}])+/u', $b, $m)) $lk[] = '「' . $m[0] . '」は、日本語の字ではありません。AI の下書きに、よその言葉が混ざることがあります';
     foreach (KS_CLAIMS as $w) if (str_contains($nb, mb_strtolower($w))) $lk[] = '「' . $w . '」があります。聞かれたときに見せられる根拠がありますか';
     if (preg_match('/\d\s*円/u', ks_nf($b)) && !str_contains($b, '税込')) $lk[] = '値段に「税込」がありません'; if (preg_match('/本日|今日|きょう|明日|あした|あす|昨日|きのう|今週|来週/u', $b, $m)) $lk[] = '「' . $m[0] . '」があります。出す日（' . ks_md($day) . '）に読んで、合っていますか';
     if ($r['days'] && !in_array(ks_dow($day), $r['days'], true)) $lk[] = ks_md($day) . 'は、出すと決めた曜日ではありません'; if ($day < $today && (string)$p['posted_at'] === '') $st[] = '出す日（' . ks_md($day) . '）が過ぎています。日を直してください';
